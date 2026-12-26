@@ -2,7 +2,19 @@
 
 The Metropolitan Museum of Art (New York)의 콘텐츠 모듈과 모바일 가족 가이드 앱. `data/guide.json`을 단일 원본으로 사용하며 iframe 없이 공용 화면으로 표시한다. 기존 이야기·작품·사진·권리·일정은 유지하고, 성구에 검증된 WOL 링크와 짧은 발췌를 추가했다.
 
-## 앱 실행
+## GitHub Pages 운영
+
+서비스 주소: <https://museum-buddy.github.io/metropolitan-museum-of-art-new-york/>
+
+가이드 바로가기: <https://museum-buddy.github.io/metropolitan-museum-of-art-new-york/#/guides/metropolitan-museum-of-art-new-york>
+
+`.github/workflows/pages.yml`이 `main`에 push될 때마다 콘텐츠 검증·테스트·정적 빌드를 실행하고, 통과한 `dist/`만 GitHub Pages에 배포한다. Actions 화면의 **Deploy guide to GitHub Pages → Run workflow**로 다시 실행할 수도 있다. 저장소의 **Settings → Pages → Source**는 **GitHub Actions**로 설정한다.
+
+원본 콘텐츠·권리 정보는 저장소에서 관리하고, 빌드 생성물은 커밋하지 않는다. 상대 경로와 해시 라우트를 사용하므로 GitHub Pages의 저장소 하위 경로에서도 동일하게 동작한다. 새 콘텐츠를 커밋·푸시하면 자동 배포된다. 진행 기록은 접속한 사이트의 브라우저에 저장되므로 기존 IP 주소에서 저장한 기록은 새 Pages 주소로 자동 이전되지 않는다.
+
+GitHub Pages 운영에는 기존 서버의 3002 포트나 방화벽 설정이 필요 없다. 로컬 개발 방법은 아래와 같다.
+
+## 로컬 앱 실행
 
 현재 제공된 작업 공간에는 기존 서버·인증·DB·프레임워크·배포 설정이 없었다. 따라서 브라우저 표준 ES 모듈과 정적 파일만으로 구현했다. 런타임 외부 패키지나 유료 API는 필요 없다. Python 3.10 이상이 필요하며, 스키마 검증용 개발 의존성은 `requirements-dev.txt`에 있다.
 
