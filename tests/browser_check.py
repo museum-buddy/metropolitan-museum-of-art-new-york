@@ -184,8 +184,22 @@ async def run():
         pdf = await call('Page.printToPDF', dict(printBackground=True))
         Path('/tmp/museum-buddy-print.pdf').write_bytes(base64.b64decode(pdf['data']))
         await call('Emulation.setEmulatedMedia', dict(media='screen'))
+        await go(697970)
+        await js('localStorage.setItem("museum-buddy:another-museum:stop-a","1"); window.restartSnapshot=JSON.stringify({...localStorage}); document.querySelector(".tools button:last-child").click(); [...document.querySelectorAll("#settings-panel button")].find(b=>b.textContent==="처음부터 다시 탐험").click()')
+        await js('[...document.querySelectorAll("#restart-panel button")].find(b=>b.textContent==="취소").click()')
+        assert await js('JSON.stringify({...localStorage})===restartSnapshot')
+        await wait('!document.querySelector("#restart-panel")')
+        await js('[...document.querySelectorAll("#settings-panel button")].find(b=>b.textContent==="처음부터 다시 탐험").click(); [...document.querySelectorAll("#restart-panel button")].find(b=>b.textContent==="기록 지우고 처음으로").click()')
+        await wait('!document.querySelector("dialog") && !!document.querySelector(".next-up")')
+        assert await js('document.querySelector(".next-up").textContent.includes("탐험 시작!")')
+        assert await js('Object.keys(localStorage).filter(k=>k.startsWith("museum-buddy:metropolitan-museum-of-art-new-york:")).length') == 0
+        assert await js('localStorage.getItem("museum-buddy:another-museum:stop-a")') == '1'
+        assert await js('localStorage.getItem("museum-buddy:text") !== null && localStorage.getItem("museum-buddy:theme") !== null')
+        await call('Page.reload')
+        await wait('document.querySelector(".next-up")?.textContent.includes("탐험 시작!")')
+        assert await js('document.querySelector("input[name=mode]:checked").value') == 'compactSchedule'
         assert not errors, errors
-        print('PASS: child UI, image/story on one page, WOL excerpt/clickable source, mobile 46 stops / 60 artworks, restricted 3 images, CC BY-SA, gallery/deep link, excluded reference, completion/reload, navigation, search, modes, desktop, print, safe links, no JS exceptions')
+        print('PASS: restart confirm/cancel, guide-only clearing/reload, child UI, WOL links, mobile 46 stops / 60 artworks, photos, map, completion, navigation, search, desktop, print, safe links, no JS exceptions')
 
 
 asyncio.run(run())

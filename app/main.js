@@ -1,4 +1,4 @@
-import { readJson, loadGuide, localPath, externalUrl, validSlug, course, progress, searchStops, completionKey, askText, askUrl } from './engine.js';
+import { readJson, loadGuide, localPath, externalUrl, validSlug, course, progress, searchStops, completionKey, askText, askUrl, resetGuideProgress } from './engine.js';
 
 const main = document.querySelector('main');
 const header = document.querySelector('.site-header');
@@ -256,7 +256,22 @@ function openDialog(id, title, cls, ...children) {
 function openSettings(inGuide) {
   openDialog('settings-panel', '설정', 'sheet', inGuide ? courseChooser('dialog-mode') : null,
     choices('글자 크기', 'text', readStorage('museum-buddy:text') || 'normal', [['normal', '보통'], ['large', '크게'], ['xlarge', '아주 크게']], v => setting('text', v)),
-    choices('화면 밝기', 'theme', readStorage('museum-buddy:theme') || 'auto', [['auto', '기기 설정'], ['light', '밝게'], ['dark', '어둡게']], v => setting('theme', v)));
+    choices('화면 밝기', 'theme', readStorage('museum-buddy:theme') || 'auto', [['auto', '기기 설정'], ['light', '밝게'], ['dark', '어둡게']], v => setting('theme', v)),
+    inGuide ? add(el('section', null, 'restart-setting'), el('h3', '탐험 다시 시작하기'), el('p', '이 박물관의 완료 기록을 지우고 시작 화면으로 돌아가요.', 'meta'), button('처음부터 다시 탐험', confirmRestart)) : null);
+}
+function confirmRestart() {
+  const message = el('p', '이 박물관의 완료 기록과 마지막 위치를 지우고, 추천 코스의 처음 화면으로 돌아갈까요? 지운 기록은 되돌릴 수 없어요.');
+  const error = el('p'); error.setAttribute('role', 'alert');
+  const box = openDialog('restart-panel', '처음부터 다시 탐험할까요?', 'sheet', message, error,
+    button('취소', () => box.close()), button('기록 지우고 처음으로', () => {
+      try { resetGuideProgress(active.data, localStorage); }
+      catch { error.textContent = '브라우저 저장소에 접근할 수 없어 초기화하지 못했어요. 저장소 권한을 확인해 주세요.'; return; }
+      completed.clear(); mode = active.data.recommendedSchedule;
+      document.querySelectorAll('dialog').forEach(dialog => dialog.close());
+      history.replaceState(null, '', route()); renderGuide(null);
+      const notice = el('p', '완료 기록을 지웠어요. ‘탐험 시작!’을 눌러 다시 출발해요.'); notice.setAttribute('role', 'status'); main.prepend(notice);
+      window.scrollTo(0, 0); main.focus({ preventScroll: true });
+    }, 'primary'));
 }
 function openSearch() {
   const d = active.data, input = el('input'); input.type = 'search'; input.placeholder = '예: 고흐, 614, 13.225.4'; input.setAttribute('aria-label', '작품명, 화가, 전시실, 전시번호, 성구로 찾기');
@@ -327,7 +342,7 @@ function openMap(focusStop, focusRoom) {
 }
 function renderHeader(place) {
   const stop = place === 'stop' && active.data.stops.find(s => s.stableId === current);
-  const [text, hash] = stop ? [`‹ ${partName(partOf(stop))} 목록`, partRoute(stop.part)] : place === 'part' || place === 'stop' ? ['‹ 전체 안내', route()] : ['Museum Buddy', '#/'];
+  const [text, hash] = stop ? [`‹ ${partName(partOf(stop))} 목록`, partRoute(stop.part)] : place === 'part' || place === 'stop' ? ['‹ 전체 안내', route()] : ['Museum Buddy', location.hostname === 'museum-buddy.github.io' ? '/' : '#/'];
   const home = internal(text, hash); home.className = 'brand';
   const tools = el('nav', null, 'tools'); tools.setAttribute('aria-label', '도구');
   if (place !== 'home') add(tools, button('찾기', openSearch), active.entry.map ? button('지도', () => openMap()) : link('지도 ↗', active.data.museumMap));

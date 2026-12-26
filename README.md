@@ -50,6 +50,10 @@ Node.js가 있으면 `npm run build`, `npm test`, `npm run dev`도 사용할 수
 
 머리글의 찾기·지도·설정은 모든 가이드 화면에서 같은 자리에 있다. 설정에서 관람 코스, 글자 크기(보통·크게·아주 크게), 화면 밝기(기기 설정·밝게·어둡게)를 바꾼다. `museum-buddy:text`, `museum-buddy:theme` 키로 이 기기에 저장한다. 색은 부를 구분할 때만 쓰며 데이터의 부 순서대로 정해진다. 층은 `routeNotes`의 ‘1층:’ 같은 표기에서만 읽고, 없으면 표시하지 않는다.
 
+설정의 **처음부터 다시 탐험**에서 기록 삭제를 확인하면 이 가이드의 완료 기록·마지막 지점·코스 선택을 초기화하고, 추천 코스의 ‘탐험 시작!’ 화면으로 돌아간다. 취소하면 기록은 그대로 남는다. 다른 박물관의 기록과 글자 크기·밝기는 유지한다.
+
+박물관 선택 첫 화면: <https://museum-buddy.github.io/>. 각 가이드는 독립적으로 배포되며 루트 목록에서 선택할 수 있다.
+
 제목 글꼴 `app/fonts/museum-buddy-sign.woff2`는 나눔바른고딕 Bold를 필요한 글자만 남겨 줄인 파일이다(SIL OFL 1.1, `app/fonts/LICENSE-OFL.txt`). 줄인 글꼴에 없는 글자는 기기 글꼴로 표시된다.
 
 성구 42개는 사용자가 지정한 [WOL 성경](https://wol.jw.org/ko/wol/binav/r8/lp-ko)의 신세계역 성경(연구용)을 2026-12-26에 확인했다. `data/guide.json`의 각 scripture에는 원래 `url`을 보존하면서 `wolUrl`, `excerpt`, `excerptReference`, `excerptUrl`, `excerptSource`, `excerptChecked`를 추가했다. 화면에는 짧은 발췌임을 표시하고 WOL의 해당 성구를 새 탭으로 연다. 전체 본문은 복제하지 않는다. 서술·해설과 실제 성경 인용문을 분리한다. 기존 자료 확인일은 변경하지 않았다. `preview/index.html`은 기존 표시를 유지하고 내장 JSON만 갱신했다. 이후 요청에 따라 말줄임 발췌를 절 전체 인용으로 바꿨다. 두 절 이하의 범위는 모두, 더 긴 범위는 대표 절 하나만 싣고 나머지는 WOL 링크로 연다.

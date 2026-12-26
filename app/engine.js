@@ -47,6 +47,12 @@ export function askText(stop, o, question = '') {
 }
 export const askUrl = text => `https://chatgpt.com/?q=${encodeURIComponent(text)}`;
 export const completionKey = (guideId, stableId) => `museum-buddy:${guideId}:${stableId}`;
+export function resetGuideProgress(d, storage) {
+  if (!validSlug(d.guideId)) throw Error('가이드 식별자 오류');
+  for (const s of d.stops) storage.removeItem(completionKey(d.guideId, s.stableId));
+  storage.removeItem(`museum-buddy:${d.guideId}:current`);
+  storage.removeItem(`museum-buddy:${d.guideId}:mode`);
+}
 export async function readJson(url) {
   const response = await fetch(url);
   if (!response.ok) throw Error(`콘텐츠를 불러오지 못했습니다 (${response.status})`);

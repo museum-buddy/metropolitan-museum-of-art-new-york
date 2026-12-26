@@ -1,8 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { validSlug, localPath, externalUrl, validateGuide, course, progress, searchStops, completionKey, askText, askUrl } from '../app/engine.js';
+import { validSlug, localPath, externalUrl, validateGuide, course, progress, searchStops, completionKey, askText, askUrl, resetGuideProgress } from '../app/engine.js';
 const d = JSON.parse(readFileSync(new URL('../data/guide.json', import.meta.url)));
+test('restart clears only this guide and preserves other museums and display settings', () => {
+  const saved = new Map(d.stops.map(s => [completionKey(d.guideId,s.stableId),'1']));
+  saved.set(`museum-buddy:${d.guideId}:current`,d.stops[4].stableId);
+  saved.set(`museum-buddy:${d.guideId}:mode`,'free');
+  saved.set('museum-buddy:another-museum:stop-a','1'); saved.set('museum-buddy:text','xlarge'); saved.set('museum-buddy:theme','dark');
+  resetGuideProgress(d,{removeItem:key=>saved.delete(key)});
+  assert.deepEqual([...saved], [['museum-buddy:another-museum:stop-a','1'],['museum-buddy:text','xlarge'],['museum-buddy:theme','dark']]);
+  assert.throws(()=>resetGuideProgress({...d,guideId:'../bad'},{removeItem(){throw Error('must not run');}}));
+  assert.throws(()=>resetGuideProgress(d,{removeItem(){throw Error('storage blocked');}}),/storage blocked/);
+});
 test('46 stops, 60 actual artworks, one excluded reference', () => {
   validateGuide(d);
   assert.equal(d.stops.length, 46);
