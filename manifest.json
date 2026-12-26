@@ -1,0 +1,31 @@
+{
+  "moduleVersion": "1.0.0",
+  "guideId": "metropolitan-museum-of-art-new-york",
+  "slug": "metropolitan-museum-of-art-new-york",
+  "title": "가윤이의 성경·명화 탐험 — The Met",
+  "subtitle": "성경 속 인물과 실제 유물, 성경 그림과 18–20세기 명화",
+  "language": "ko",
+  "kind": "museum-guide",
+  "location": {
+    "city": "New York",
+    "state": "NY",
+    "country": "US",
+    "name": "The Metropolitan Museum of Art – Fifth Avenue"
+  },
+  "contentVersion": "1.4",
+  "dataChecked": "2026-12-25",
+  "dataFile": "data/guide.json",
+  "schemaFile": "schema/guide.schema.json",
+  "assetsDirectory": "assets/images",
+  "mapFile": "data/map.json",
+  "attributionFile": "assets/attribution.json",
+  "previewFile": "preview/index.html",
+  "coverImageLocalPath": "assets/images/met-436819.jpg",
+  "recommendedSchedule": "compactSchedule",
+  "stats": {
+    "stopCount": 46,
+    "artworkCount": 60,
+    "externalReferenceCount": 1,
+    "localImageCount": 58
+  }
+}

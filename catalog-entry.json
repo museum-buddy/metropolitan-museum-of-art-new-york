@@ -1,0 +1,23 @@
+{
+  "id": "metropolitan-museum-of-art-new-york",
+  "slug": "metropolitan-museum-of-art-new-york",
+  "title": "가윤이의 성경·명화 탐험 — The Met",
+  "location": {
+    "city": "New York",
+    "state": "NY",
+    "country": "US",
+    "name": "The Metropolitan Museum of Art – Fifth Avenue"
+  },
+  "locale": "ko",
+  "moduleDirectory": "metropolitan-museum-of-art-new-york",
+  "manifestPath": "metropolitan-museum-of-art-new-york/manifest.json",
+  "recommendedMinutes": 330,
+  "fullMinutes": 490,
+  "cover": "metropolitan-museum-of-art-new-york/assets/images/met-436819.jpg",
+  "stats": {
+    "stopCount": 46,
+    "artworkCount": 60,
+    "externalReferenceCount": 1,
+    "localImageCount": 58
+  }
+}
